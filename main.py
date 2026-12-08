@@ -33,6 +33,8 @@ def validate(text):
         raise ValueError("joke must be a single line")
     if "  " in text:
         raise ValueError("joke contains a double space")
+    if "\t" in text:
+        raise ValueError("joke contains a tab")
     enders = sum(text.count(mark) for mark in ".!?")
     if enders != 1 or not text.endswith("."):
         raise ValueError("joke must be exactly one sentence")
